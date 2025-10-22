@@ -1,0 +1,39 @@
+{
+  "providerId": "nuglink.com",
+  "providerName": "NugLink",
+  "providerDisplayName": "NugLink™ URL Shortener",
+  "serviceId": "domain-setup",
+  "serviceName": "Custom Domain Setup",
+  "version": 1,
+  "logoUrl": "https://nuglink.com/logo.png",
+  "description": "Automatically configure DNS for your custom short link domain",
+  "variableDescription": "NugLink will configure your domain to work with our URL shortening service by adding DNS records that point to our servers and verify ownership",
+  "syncPubKeyDomain": "nuglink.com",
+  "syncRedirectDomain": "nuglink.com",
+  "syncBlock": false,
+  "warnPhishing": true,
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%server_ip%",
+      "ttl": 3600,
+      "essential": "Always"
+    },
+    {
+      "type": "A",
+      "host": "*",
+      "pointsTo": "%server_ip%",
+      "ttl": 3600,
+      "essential": "Always"
+    },
+    {
+      "type": "TXT",
+      "host": "_nuglink-verification",
+      "data": "%verification_code%",
+      "ttl": 3600,
+      "essential": "Always"
+    }
+  ]
+}
